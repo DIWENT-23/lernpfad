@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad Internet, KI & Fakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 13-year-olds: clear, a bit playful, calm working parts
+   IDEA a transit line map: each module is a station on the route through the internet
+   PICTURE the route band with stations that fill pink as work gets done, packets flowing along the line
+   COLOUR ice ground band, deep ink, hot pink for progress and what matters; traffic-light colours only for the Ampel
+   TYPE Space Grotesk for titles and station letters, Inter for text
+   LAYOUT laptop: header row, full-width route band, then module content in one 860px column; phone: stacked, route compact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0c3344);--ink:light-dark(#06222e,#e4f3f8);--mut:light-dark(#4a6470,#9dbac5);--line:light-dark(#b9d6e0,#24505f);--card:light-dark(#ffffff,#0a2b39);--pink:#ff2e7e;--pinkt:light-dark(#ffe3ee,#4a1730);--g:#1f9d55;--y:#e0a400;--r:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--ice);padding:18px max(4vw,16px) 8px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+.bar h1{font-size:clamp(26px,4vw,40px)}
+.bar h1 a{text-decoration:none}
+.sub{color:var(--mut);margin:4px 0 0;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who{display:flex;align-items:center;gap:8px;font-weight:600}
+.amp{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.amp button{min-height:40px;padding:4px 10px;border:0;background:var(--card);cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px}
+.amp button+button{border-left:1px solid var(--line)}
+.amp button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.fig{position:relative;height:190px;max-width:1240px;margin:6px auto 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.flow{stroke-dasharray:3 22;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-25}}
+svg text{font-family:"Space Grotesk",Inter,sans-serif;paint-order:stroke;stroke:var(--ice);stroke-width:4px}
+</style>
+<header class="top">
+  <div class="bar">
+    <div>
+      <h1><a href="#">Lernpfad Internet, KI &amp; Fakes</a></h1>
+      <p class="sub">Medien und Informatik · 1. Oberstufe · Arbeite in deinem Tempo, Station für Station</p>
+    </div>
+    <div class="tools" id="tools"></div>
+  </div>
+  <div class="fig"><svg id="map" role="img" aria-label="Lernpfad als Linienplan mit sechs Stationen"></svg></div>
+</header>
+
+<style>
+main{max-width:900px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mc{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.mc:hover{border-color:var(--ink)}
+.mc h3{font-size:22px}
+.lek{font-size:14px;color:var(--mut);font-weight:600}
+.pb{height:10px;background:var(--ice);border-radius:6px;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--pink);border-radius:6px}
+.st{font-size:14px;color:var(--mut)}
+.hd{margin-bottom:20px}
+.hd h2{font-size:clamp(30px,5vw,44px);margin:4px 0 10px}
+.mission{background:var(--pinkt);border-left:6px solid var(--pink);padding:14px 16px;border-radius:0 12px 12px 0;font-size:18px;font-weight:600}
+.sec{margin-top:28px}
+.sec>h3{font-size:22px;margin-bottom:12px}
+.task{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.task.done{border-color:var(--g)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.chk{width:28px;height:28px;flex:none;accent-color:var(--pink);margin-top:2px;cursor:pointer}
+.tag{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--ice);white-space:nowrap}
+.tag.wahl{background:var(--pinkt)}
+.tt{font-weight:600;font-size:17px;margin:4px 0 2px}
+.task p{margin:6px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;background:var(--ice);text-decoration:none;font-weight:600;font-size:15px}
+.links a::after{content:" ↗";margin-left:4px}
+textarea,input[type=text],select{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{min-height:76px;resize:vertical;margin-top:8px}
+label.l{display:block;font-weight:600;font-size:15px;margin-top:12px}
+details.info{background:var(--ice);border-radius:14px;padding:14px 16px}
+details.info summary{cursor:pointer;font-weight:700;font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;min-height:32px}
+details.info li{margin:6px 0}
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.q legend{font-weight:600;padding:0}
+.q fieldset{border:0;margin:0;padding:0}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border-radius:8px;cursor:pointer}
+.opt input[type=radio],.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);flex:none}
+.opt.ok{background:color-mix(in srgb,var(--g) 18%,transparent)}
+.opt.no{background:color-mix(in srgb,var(--r) 18%,transparent)}
+.fb{font-size:15px;margin-top:6px}
+.score{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;font-weight:700;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);gap:10px;align-items:end}
+.done-card{border:3px solid var(--ink);border-radius:16px;padding:20px;background:var(--card);position:relative;overflow:hidden}
+.done-card::before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--pink);opacity:.9}
+.done-card h3{font-size:26px;position:relative}
+.done-card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:12px 0 0;position:relative}
+.done-card dt{color:var(--mut)}
+.done-card dd{margin:0;font-weight:600}
+.code{font-family:"Space Grotesk",monospace;font-size:22px;letter-spacing:.08em}
+.tag.knob{background:var(--ink);color:var(--bg)}
+.task.abg{border-color:var(--pink);border-width:3px}
+.task.abg.done{border-color:var(--g)}
+.phw{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.phw img{max-width:min(100%,360px);border-radius:10px;border:2px solid var(--line)}
+.kh{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;margin:22px 0 4px}
+.kq{border:2px dashed var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.kqa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:6px 12px;margin-top:8px}
+.kqa .opt input[type=text]{flex:1}
+.reading{margin-top:12px;background:var(--ice);border-radius:12px;padding:6px 18px 12px;font-size:17px;max-width:68ch}
+.reading h4{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;margin:16px 0 2px}
+.reading p{margin:4px 0}
+.fc{border:3px solid var(--ink);border-radius:16px;padding:18px;background:var(--card);margin-top:14px}
+.verd{display:inline-block;padding:4px 12px;border-radius:8px;font-weight:700;color:#fff}
+.zl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.welcome{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:24px;max-width:560px}
+.welcome h2{font-size:32px;margin-bottom:8px}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.muted{color:var(--mut);font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:32px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+#modal{position:fixed;inset:0;background:rgba(6,34,46,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#modal.on{display:flex}
+.mbox{background:var(--bg);border:3px solid var(--ink);border-radius:16px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.mbox h3{font-size:24px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:11}
+#toast.on{opacity:1}
+@media (max-width:600px){.cp{grid-template-columns:minmax(0,1fr)}.fig{height:170px}.tools{width:100%}}
+</style>
+<main id="app"><p>Lernpfad wird geladen …</p></main>
+<div id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const SALT='ikf-lernpfad-2026';
+const KEY='lernpfad-ikf-v1';
+const ROUTES=['start','modul-a','modul-b','modul-c','challenge','pruefung'];
+
+const MODS=[
+{id:'start',short:'L1',name:'Start',lek:'Lektion 1 · gemeinsam',t:'Gemeinsamer Start',
+ mission:'Was passiert in der einen Sekunde, in der ein Foto von meinem Handy zu meiner Freundin reist?',
+ quizTitle:'Lesecheck',quizHint:'lies den Text nochmals und versuch es erneut.',
+ tasks:[
+  {id:'s0',pre:1,typ:'Schauen',t:'Video: Wie funktioniert das Internet?',d:'Roboter Fred erklärt Sandro und Céline, wie eine WhatsApp-Nachricht über Router, Kabel und Server reist (SRF mySchool, ca. 5 Minuten). Schaut es gemeinsam am Beamer oder mit Kopfhörern.',note:'Notiere 3 Begriffe aus dem Video, die neu oder spannend für dich sind:',links:[['SRF mySchool: Frag Fred – Internet','https://www.srf.ch/sendungen/myschool/wie-funktioniert-das-internet'],['Alternative: Sendung mit der Maus «Internet»','https://www.wdrmaus.de/extras/mausthemen/digitalisierung/filme/internet.php5']],req:1},
+  {id:'s0b',pre:1,typ:'Lesen',t:'Lesetext: Die Reise eines Fotos',d:'Lies den Text. Die fett gedruckten Wörter sind Fachbegriffe, die du in diesem Themenblock brauchst. Danach kommt der Lesecheck.',req:1,reading:true},
+  {id:'s1',typ:'Gemeinsam',t:'Fragenwand',d:'Was willst du nach Video und Text noch wissen – über das Internet, KI oder Fakes? Schreibe 2 Fragen auf Post-its und klebe sie an das passende Plakat. Notiere sie auch hier; später kannst du eine davon beantworten.',note:'Meine zwei Fragen',req:1},
+  {id:'s2',typ:'Gemeinsam',t:'Rollenspiel «Datenpakete»',d:'Die Klasse spielt das Internet: Server, Router und Geräte mit IP-Adressen. Eine Nachricht wird in nummerierte Pakete zerlegt und über Nachbarn weitergereicht. In Runde 2 fällt ein Router aus.',note:'Welche Rolle hattest du? Was ist passiert, als der Router ausfiel?',req:1},
+  {id:'s3',typ:'Planen',t:'Meinen Weg planen',d:'Modul A kommt zuerst. Danach wählst du: zuerst Modul B (KI & Algorithmen) oder Modul C (Fake News & Deepfakes)? Schau dir die Wahlaufgaben an: Welche reizt dich?',note:'Meine Reihenfolge und meine Lieblings-Wahlaufgabe',req:1},
+  {id:'s4',typ:'Exit-Ticket',t:'Das Internet ist …',d:'Ergänze den Satz in deinen eigenen Worten.',note:'Das Internet ist …',req:1}],
+ quiz:[
+  ['Warum zerlegt das Handy das Foto?',['Weil es für die Reise am Stück zu gross ist','Damit es schöner aussieht','Damit es weniger kostet','Weil die Freundin es so eingestellt hat'],0,'Kleine Pakete kommen schneller und sicherer durchs Netz.'],
+  ['Was steht auf jedem Datenpaket?',['Nur das Datum','Absender, Empfänger und eine Nummer','Ein Passwort','Der Name der App'],1,'Wie bei einem Brief: Adresse, Absender – und eine Nummer zum Zusammensetzen.'],
+  ['Was machen Router?',['Sie speichern Fotos','Sie leiten Pakete wie Weichen weiter','Sie verschönern Bilder','Sie liefern Strom'],1,'Router schauen auf die Adresse und schicken das Paket in die richtige Richtung.'],
+  ['Was ist ein Server?',['Ein Kabel unter dem Meer','Ein Computer im Rechenzentrum, der Daten speichert und weiterleitet','Eine App auf dem Handy','Ein WLAN-Passwort'],1,'Die Messenger-App schickt dein Foto zuerst zu ihrem Server.'],
+  ['Wie kommen Daten von Europa nach Amerika?',['Vor allem über Satelliten','Vor allem durch Kabel am Meeresgrund','Per Post','Über WLAN'],1,'Fast der ganze Verkehr zwischen Kontinenten läuft durch Unterseekabel.']],
+ reading:`<p>Lena sitzt im Bus in St.Gallen und schickt ihrer Freundin Mia in Zürich ein Foto. Eine Sekunde später ist es da. Was passiert in dieser Sekunde?</p>
+<h4>1. Zerlegen</h4><p>Das Foto ist für die Reise zu gross. Das Handy zerlegt es in Tausende kleine <b>Datenpakete</b>. Auf jedem Paket stehen ein Absender, ein Empfänger und eine Nummer – fast wie bei einem Brief.</p>
+<h4>2. Adressen</h4><p>Jedes Gerät im Internet hat eine Adresse aus Zahlen, die <b>IP-Adresse</b>, zum Beispiel 203.0.113.42. So wissen die Pakete, wohin sie müssen.</p>
+<h4>3. Die erste Etappe</h4><p>Über WLAN oder Mobilfunk gelangen die Pakete zum nächsten <b>Router</b>. Zu Hause ist das das Kästchen mit den Lämpchen, im Bus eine Handyantenne.</p>
+<h4>4. Weichen im Netz</h4><p>Danach reisen die Pakete durch Kabel, meist aus Glasfaser. Unterwegs gibt es viele weitere Router. Sie arbeiten wie Weichen bei der Bahn: Sie lesen die Adresse und schicken das Paket in die richtige Richtung. Ist ein Weg verstopft oder kaputt, nehmen die Pakete einen anderen. Darum reisen nicht alle Pakete auf demselben Weg.</p>
+<h4>5. Der Server</h4><p>Die Messenger-App schickt das Foto nicht direkt zu Mia, sondern zuerst zu einem <b>Server</b>. Ein Server ist ein Computer ohne Bildschirm in einem grossen Rechenzentrum. Er speichert Daten und leitet sie weiter – oft steht er Tausende Kilometer entfernt.</p>
+<h4>6. Zusammensetzen</h4><p>Mias Handy sammelt alle Pakete ein, ordnet sie nach ihren Nummern und setzt das Foto wieder zusammen. Fehlt ein Paket, wird es einfach nochmals angefordert. Die Regeln, nach denen das alles abläuft, heissen <b>Protokolle</b>.</p>
+<h4>Und zwischen den Kontinenten?</h4><p>Dort liegen dicke Kabel am Meeresgrund, die <b>Unterseekabel</b>. Fast der ganze Datenverkehr zwischen den Kontinenten läuft durch sie – nicht über Satelliten.</p>
+<h4>Wer liest mit?</h4><p>Unterwegs reisen deine Pakete durch viele fremde Geräte. Darum <b>verschlüsseln</b> gute Apps und Webseiten die Pakete. Bei Webseiten erkennst du das am Schloss und an <b>https</b> in der Adresszeile. Dann kann unterwegs niemand den Inhalt lesen.</p>
+<p class="muted">Text: für diesen Lernpfad geschrieben.</p>`,
+ info:{t:'So arbeitest du im Lernpfad',li:['<b>Hilfe-Regel «3 vor mir»:</b> Erst die Aufgabe nochmals lesen, dann das Infoblatt, dann eine Mitschülerin fragen. Erst dann die Lehrperson.','<b>Ampel:</b> Stell oben ein, wie es läuft. Grün = läuft, Gelb = ich brauche bald Hilfe, Rot = ich stecke fest.','<b>Expertinnen und Experten:</b> Wer ein Modul fertig hat, hilft anderen.','<b>Lernjournal:</b> Am Ende jeder Lektion ein Satz im Modul.','<b>Stand sichern:</b> Am Ende jeder Lektion oben auf «Stand sichern» tippen und die Datei in deinem Schulordner ablegen.']}},
+{id:'modul-a',short:'A',name:'Internet',lek:'Lektion 2–4 · Modul A',t:'Modul A – Internet',
+ mission:'Welchen Weg nimmt ein Foto von meinem Handy bis zum Handy meiner Kollegin – und wer kann unterwegs mitlesen?',
+ tasks:[
+  {id:'a1',typ:'Entdecken',t:'Unterseekabel erkunden',d:'Öffne die Submarine Cable Map. Suche die Kabel, die Europa mit Amerika und Asien verbinden.',note:'Warum läuft das Internet über Kabel statt über Satelliten? Deine Vermutung:',links:[['Submarine Cable Map','https://www.submarinecablemap.com']],req:1},
+  {id:'a2',typ:'Entdecken',t:'Meine Spur im Netz',d:'Diese Seite zeigt deine öffentliche IP-Adresse – so, wie jede Webseite sie sieht.',note:'Was verrät die IP-Adresse über dich (Ort, Anbieter)? Was verrät sie nicht?',links:[['whatismyipaddress.com','https://whatismyipaddress.com']],req:1},
+  {id:'a3',typ:'Verstehen',t:'Infoblatt A lesen',d:'Lies das Infoblatt A unten und beantworte die 3 Leitfragen.',note:'1. Was macht ein Router?  2. Wozu braucht es IP-Adressen?  3. Was bedeutet das Schloss in der Adresszeile?',req:1},
+  {id:'a4',typ:'Anwenden',t:'Weg eines Fotos',d:'Zeichne als Comic oder Schema (Papier oder Tablet), wie ein Foto von deinem Handy zur Kollegin gelangt. Mindestens 6 Stationen. Verwende die Begriffe Paket, IP-Adresse, WLAN-Router, Router, Kabel, Server.',note:'Liste deine 6 Stationen auf:',req:1},
+  {id:'aw1',typ:'Wahl',t:'Schloss-Check',d:'Prüfe 5 Webseiten, die du oft nutzt: Steht https und ein Schloss in der Adresszeile?',note:'Meine 5 Seiten und was ich herausgefunden habe',req:0},
+  {id:'aw2',typ:'Wahl',t:'Internetgeschichte',d:'Schau das SRF-Video und zeichne einen Zeitstrahl vom ARPANET bis heute mit 5 Stationen.',note:'Meine 5 Stationen',links:[['SRF: Internetgeschichte','https://www.srf.ch/sendungen/school/medien-und-informatik/internetgeschichte']],req:0},
+  {id:'aw3',typ:'Wahl',t:'Frage von der Fragenwand',d:'Beantworte eine Frage zum Internet von der Fragenwand auf einer Infokarte und hänge sie dazu.',note:'Frage und meine Antwort',req:0},
+  {id:'ak1',typ:'Knobel',t:'Paket-Rechner',d:'Ein Video ist 60 MB gross, also 60 000 000 Byte. Es wird in Pakete à 1500 Byte zerlegt. Wie viele Pakete sind das?',check:{ans:40000,tol:.01,unit:'Pakete'},note:'Zusatz: Jedes 1000. Paket geht verloren. Wie viele Pakete müssen neu geschickt werden? Rechenweg:',req:0},
+  {id:'ak2',typ:'Knobel',t:'Schneller als ein Wimpernschlag',d:'Das Unterseekabel von Zürich nach New York ist ungefähr 6300 km lang. Licht ist im Glasfaserkabel etwa 200 000 km pro Sekunde schnell. Wie viele Millisekunden braucht ein Paket mindestens für eine Richtung?',check:{ans:31.5,tol:.05,unit:'ms'},note:'Ein Wimpernschlag dauert etwa 300 ms. Wie oft könnte ein Paket in dieser Zeit hin und zurück?',req:0},
+  {id:'ak3',typ:'Knobel',t:'Router zählen',d:'Nur wenn es auf euren Geräten erlaubt ist: Öffne die Eingabeaufforderung (Windows: «cmd») und tippe tracert srf.ch, dann tracert nasa.gov. Jede Zeile ist ein Router auf dem Weg.',note:'Wie viele Router bis SRF, wie viele bis zur NASA? Wo wird die Zeit (ms) plötzlich viel grösser – und warum?',req:0}],
+ abgabe:{t:'Weg eines Fotos',d:'Gib deinen Comic und eine kurze Erklärung ab. Schreibe dazu 3 Quizfragen für das Klassen-Kahoot.',photo:'Foto deines Comics oder Schemas',photoReq:1,f:[['erkl','Erkläre in 3–4 Sätzen, welchen Weg dein Foto nimmt. Verwende mindestens 4 Fachbegriffe.']],kahoot:1},
+ quiz:[
+  ['Wie reisen Daten durchs Internet?',['Am Stück, als eine grosse Datei','In vielen kleinen Paketen','Immer über Satelliten','Als E-Mail'],1,'Daten werden in Pakete zerlegt und beim Empfänger wieder zusammengesetzt.'],
+  ['Was macht ein Router?',['Er speichert Videos','Er leitet Pakete Schritt für Schritt weiter','Er erfindet IP-Adressen','Er löscht Viren'],1,'Router sind die Weichen im Netz.'],
+  ['Ein Router fällt aus. Was passiert mit deiner Nachricht?',['Sie geht verloren','Das Internet fällt weltweit aus','Die Pakete nehmen einen anderen Weg','Sie kommt doppelt an'],2,'Das Internet hat viele Verbindungen, darum gibt es Umwege.'],
+  ['Was bedeutet https mit Schloss?',['Die Seite ist garantiert seriös','Die Verbindung ist verschlüsselt','Die Seite ist besonders schnell','Die Seite hat keine Werbung'],1,'Verschlüsselt heisst nicht seriös: Auch Betrüger können https haben.'],
+  ['Worüber läuft der grösste Teil des Internets zwischen den Kontinenten?',['Satelliten','Glasfaserkabel unter dem Meer','Mobilfunkantennen','WLAN'],1,'Unterseekabel tragen fast den ganzen Verkehr zwischen Kontinenten.']],
+ cp:'Erkläre der Lehrperson an deinem Comic, was ein Router macht und warum die Nachricht trotz Ausfall ankommt.',
+ info:{t:'Infoblatt A – Internet',li:['Das Internet ist ein Netz aus vielen Netzen. Daten reisen in kleinen <b>Paketen</b>; jedes Gerät hat eine <b>IP-Adresse</b>.','<b>Router</b> leiten Pakete Schritt für Schritt weiter. Fällt einer aus, nehmen die Pakete einen anderen Weg. <b>Server</b> speichern Inhalte und schicken sie auf Anfrage.','<b>Protokolle</b> sind gemeinsame Regeln: TCP prüft, ob alle Pakete ankommen. <b>HTTPS</b> verschlüsselt die Verbindung (Schloss in der Adresszeile). Ohne Schloss nie ein Passwort eingeben.','Der grösste Teil des Internets läuft über Glasfaserkabel, auch unter dem Meer. WLAN und Mobilfunk sind nur das letzte Stück.','Jede Webseite sieht deine öffentliche IP-Adresse. Sie verrät den ungefähren Ort und den Anbieter, aber nicht deinen Namen.']}},
+{id:'modul-b',short:'B',name:'KI',lek:'Lektion 2–4 · Modul B',t:'Modul B – KI & Algorithmen',
+ mission:'Wie lernt eine Maschine – und warum zeigt mir mein Feed genau das, was ich sehe?',
+ tasks:[
+  {id:'b1',typ:'Entdecken',t:'Quick, Draw!',d:'Zeichne 6 Begriffe, die KI rät mit.',note:'Woher weiss die KI, wie eine Katze aussieht?',links:[['Quick, Draw!','https://quickdraw.withgoogle.com']],req:1},
+  {id:'b2',typ:'Entdecken',t:'Eigene KI trainieren',d:'Zu zweit in Teachable Machine (Bildprojekt, ohne Konto): Trainiert «Daumen hoch» und «Daumen runter» mit je ca. 30 Bildern und testet. Dann absichtlich kaputt machen: eine Geste nur vor heller, die andere nur vor dunkler Wand aufnehmen.',note:'Was hat die kaputte KI wirklich gelernt?',links:[['Teachable Machine','https://teachablemachine.withgoogle.com']],req:1},
+  {id:'b3',typ:'Entdecken',t:'Feed-Spiel (Karten)',d:'Zu zweit mit den Post-Karten: A ist «der Algorithmus», B «die Nutzerin». B sagt bei jeder Karte «weiter» oder «schaue ich». A zeigt immer mehr von dem, was geschaut wurde. Nach 12 Karten Rollen tauschen.',note:'Wie einseitig ist der Feed nach 12 Karten geworden?',req:1},
+  {id:'b4',typ:'Verstehen',t:'Video und Infoblatt B',d:'Schau ein Video aus dem SRF-Dossier (3. Zyklus) und lies das Infoblatt B unten.',note:'1. Was sind Trainingsdaten?  2. Was ist eine Filterblase?  3. Warum erfinden Chatbots manchmal Dinge?',links:[['SRF: KI-Videodossier','https://www.srf.ch/sendungen/school/medien-und-informatik/ki-im-unterricht-kuenstliche-intelligenz-ein-videodossier-fuer-die-schule']],req:1},
+  {id:'b6',typ:'Anwenden',t:'KI-Antwort oder Quelle?',d:'Suchmaschinen zeigen heute oft zuerst eine KI-Übersicht statt einer Linkliste – viele klicken gar nicht mehr weiter. Suche bei Google zwei Fragen, z. B. «Wie hoch ist der Säntis?» und «Warum ist der Himmel blau?». Erscheint eine KI-Übersicht, öffne eine der angegebenen Quellen und vergleiche. Erscheint keine, nimm die Antwort eines erlaubten Chatbots.',note:'Stimmte die KI-Antwort mit der Quelle überein? Von wem stammt die Quelle? Was ging in der KI-Antwort verloren?',links:[['SRF: KI lässt Klickzahlen einbrechen','https://www.srf.ch/news/wirtschaft/ki-frisst-traffic-kuenstliche-intelligenz-laesst-klickzahlen-einbrechen']],req:1},
+  {id:'b5',typ:'Anwenden',t:'Chatbot-Detektiv',d:'Stelle einem Chatbot 3 Fragen, deren Antwort du überprüfen kannst (z. B. zu deiner Gemeinde). Nur mit dem Tool, das eure Schule erlaubt – sonst an der Station der Lehrperson.',note:'Meine Fragen: Was stimmte, was war falsch oder erfunden?',req:1},
+  {id:'bw1',typ:'Wahl',t:'KI mit Tönen',d:'Trainiere in Teachable Machine ein Tonprojekt: Klatschen gegen Pfeifen.',note:'Hat es funktioniert? Was war schwierig?',links:[['Teachable Machine','https://teachablemachine.withgoogle.com']],req:0},
+  {id:'bw2',typ:'Wahl',t:'Mein Feed unter der Lupe',d:'Schau zu Hause 10 Minuten deinen Feed an und notiere die Themen. Freiwillig, keine Screenshots abgeben.',note:'Was denkt die App über mich?',req:0},
+  {id:'bw3',typ:'Wahl',t:'Frage von der Fragenwand',d:'Beantworte eine Frage zu KI von der Fragenwand auf einer Infokarte.',note:'Frage und meine Antwort',req:0},
+  {id:'bw4',typ:'Wahl',t:'Kann eine KI ein Freund sein?',d:'Manche Jugendliche schreiben mit Chatbots wie mit einer Freundin, auch wenn sie traurig sind. Ein Chatbot ist immer da und immer freundlich – aber er fühlt nichts, kennt dich nicht wirklich und gehört einer Firma, die Geld verdienen will. Denk darüber nach: Was kann ein Chatbot gut, was kann nur ein Mensch?',note:'Was kann ein Chatbot, was kann nur ein Mensch? (Wenn es dir selbst nicht gut geht: Rede mit einer Vertrauensperson oder ruf 147 an.)',req:0},
+  {id:'bk1',typ:'Knobel',t:'Stein, Papier, Schere',d:'Trainiere in Teachable Machine eine KI mit drei Klassen: Stein, Papier, Schere. Ziel: Sie erkennt auch bei einer Mitschülerin, die nicht beim Training dabei war, mindestens 9 von 10 Gesten richtig.',links:[['Teachable Machine','https://teachablemachine.withgoogle.com']],note:'Wie viele von 10 hat sie erkannt? Was hast du geändert, damit es besser wurde?',req:0},
+  {id:'bk2',typ:'Knobel',t:'Algorithmus gegen die Filterblase',d:'Schreibe mindestens 5 Wenn-dann-Regeln für einen Feed, der dich nicht in eine Filterblase sperrt, z. B. «Wenn du 3 Gaming-Videos geschaut hast, dann …». Teste deine Regeln mit den Post-Karten an einer Mitschülerin.',note:'Meine Regeln und was der Test ergeben hat',req:0},
+  {id:'bk3',typ:'Knobel',t:'Erklär-Profi',d:'Erkläre einem Kind aus der 3. Klasse in höchstens 5 Sätzen, wie eine KI lernt. Verboten sind die Wörter «Algorithmus» und «Daten».',note:'Meine Erklärung',req:0}],
+ abgabe:{t:'Mein KI-Steckbrief',d:'Fasse zusammen, was du über KI und Algorithmen gelernt hast. Schreibe dazu 3 Quizfragen für das Klassen-Kahoot.',photo:'Screenshot deiner Teachable-Machine-KI (freiwillig)',photoReq:0,f:[['ki','Was hat deine kaputte KI wirklich gelernt – und warum?'],['blase','Was ist eine Filterblase? Erkläre mit eigenen Worten und einem Beispiel aus dem Feed-Spiel.'],['alltag','Wo entscheidet in deinem Alltag eine KI oder ein Algorithmus mit? Nenne ein Beispiel mit einer Chance und einem Risiko.']],kahoot:1},
+ quiz:[
+  ['Was sind Trainingsdaten?',['Regeln, die ein Programmierer schreibt','Viele Beispiele, aus denen die KI Muster lernt','Daten aus dem Sportunterricht','Passwörter der Nutzer'],1,'Eine KI lernt aus Beispielen, nicht aus Regeln.'],
+  ['Eine KI wurde mit «hoch» nur vor heller und «runter» nur vor dunkler Wand trainiert. Was hat sie gelernt?',['Die Handform','Die Helligkeit des Hintergrunds','Dein Gesicht','Gar nichts'],1,'Einseitige Daten führen zu falschem Lernen (Bias).'],
+  ['Was macht ein Empfehlungsalgorithmus?',['Er zeigt zufällige Videos','Er zeigt mehr von dem, was du lange anschaust','Er zeigt nur Nachrichten','Er löscht alle Fakes'],1,'Er misst Likes, Schauzeit und Klicks.'],
+  ['Was ist eine Filterblase?',['Man sieht immer mehr vom Gleichen','Ein Werbeblocker','Ein Virenschutz','Ein Kamerafilter'],0,'Andere Themen und Meinungen verschwinden aus dem Feed.'],
+  ['Ein Chatbot nennt ein Buch, das es nicht gibt. Wie heisst das?',['Absturz','Halluzination','Deepfake','Update'],1,'Chatbots berechnen wahrscheinliche Wörter, sie wissen nicht, ob etwas stimmt.']],
+ cp:'Erkläre der Lehrperson, warum deine kaputte KI nur die Wand erkannte – und was das mit deinem Feed zu tun hat.',
+ info:{t:'Infoblatt B – KI & Algorithmen',li:['<b>KI</b> sind Programme, die aus vielen Beispielen (<b>Trainingsdaten</b>) Muster lernen, statt jede Regel einprogrammiert zu bekommen.','Einseitige Daten führen zu falschen oder unfairen Ergebnissen (<b>Verzerrung / Bias</b>).','Ein <b>Algorithmus</b> ist eine genaue Schritt-für-Schritt-Anleitung. Empfehlungsalgorithmen von TikTok, YouTube, Instagram oder Spotify messen, was du anschaust, likest und wie lange du bleibst, und zeigen dir mehr davon.','So kann eine <b>Filterblase</b> entstehen: Du siehst immer mehr vom Gleichen und andere Meinungen kaum noch.','<b>Chatbots</b> berechnen, welches Wort wahrscheinlich als nächstes passt. Sie können Dinge erfinden (<b>Halluzination</b>). Darum Antworten immer mit einer zweiten Quelle prüfen.','<b>KI in der Suche:</b> Google zeigt in der Schweiz seit 2025 oft zuerst eine KI-Übersicht. Das ist bequem, aber auch sie kann sich irren – und du siehst nicht mehr, von wem die Information stammt. Darum: Quelle öffnen.','<b>KI als Freund?</b> Chatbots wirken verständnisvoll, fühlen aber nichts. Bei Sorgen helfen Menschen: Familie, Freunde, Lehrpersonen oder die Beratung 147.','Chancen: übersetzen, lernen, Krankheiten erkennen. Risiken: Fehler, Fälschungen, Datenschutz, Abhängigkeit.']}},
+{id:'modul-c',short:'C',name:'Fakes',lek:'Lektion 2–4 · Modul C',t:'Modul C – Fake News & Deepfakes',
+ mission:'Kann ich dem trauen, was ich online sehe – und was tue ich, wenn jemand mit einem Fake verletzt wird?',
+ tasks:[
+  {id:'c1',typ:'Entdecken',t:'Selbsttest',d:'Spiele das SRF-Game «News Check» und notiere deine Punkte. Danach 10 Runden «Which Face Is Real?» – die Bilder dort stammen von etwa 2019; heutige Fakes sind viel besser.',note:'Meine Punkte – und woran ich KI-Gesichter erkannt habe:',links:[['SRF: News Check','https://www.srf.ch/sendungen/school/medien-und-informatik/erkennst-du-die-fake-news-interaktives-game-news-check'],['Which Face Is Real?','https://www.whichfaceisreal.com']],req:1},
+  {id:'c2',typ:'Verstehen',t:'Wie arbeiten Faktenchecker?',d:'Schau das Video von SRF mySchool. Ein SRF-Datenjournalist prüft Bilder und Videos wie ein Detektiv. Vergleiche danach mit der Merkkarte unten.',note:'Welche Tricks wendet er an?',links:[['SRF mySchool: Was sind Fake News?','https://www.srf.ch/sendungen/myschool/fake-news']],req:1},
+  {id:'c3',typ:'Anwenden',t:'Faktencheck-Trainer',d:'Beurteile die 3 Beiträge aus dem Set deiner Lehrperson mit den 5 Prüfschritten. Für Bilder: Bildrückwärtssuche mit Google Lens oder TinEye.',note:'Beitrag 1, 2, 3: echt / fake / unklar – mit Begründung',links:[['TinEye','https://tineye.com']],req:1},
+  {id:'c5',typ:'Anwenden',t:'Stimmen-Klon und Codewort',d:'Heute reichen wenige Sekunden einer Sprachaufnahme, damit eine KI eine Stimme täuschend echt nachmacht. Betrüger rufen damit an: «Mama, ich hatte einen Unfall, ich brauche sofort Geld!» Lies den SRF-Artikel.',note:'Schreibe einen 3-Punkte-Plan für deine Familie: Was tun bei so einem Anruf? Tipp: Vereinbart ein geheimes Codewort – schreib es aber nicht hier auf!',links:[['SRF: So schützen Sie sich vor KI-Stimmklonen','https://www.srf.ch/news/dialog/betrugsmasche-so-schuetzen-sie-sich-vor-ki-stimmklonen']],req:1},
+  {id:'c4',typ:'Nachdenken',t:'Fallkarte Klassenchat',d:'«Jemand macht ein lustiges KI-Video von einer Mitschülerin und teilt es im Klassenchat.» Besprecht zu zweit: Wer ist betroffen? Was ist erlaubt? Was tust du?',note:'Was ich tun würde und warum:',req:1},
+  {id:'cw1',typ:'Wahl',t:'SRF Newstest',d:'Mach den Newstest von SRF als zweiten Selbsttest.',note:'Mein Ergebnis',links:[['SRF: Newstest','https://www.srf.ch/sendungen/school/medien-und-informatik/medienkompetenz-im-test-newstest-zum-richtigen-umgang-mit-digitalen-nachrichten']],req:0},
+  {id:'cw2',typ:'Wahl',t:'Eigene Fake-Schlagzeile',d:'Erfinde eine harmlose Fake-Schlagzeile über die Schule (z. B. Gratis-Glace für alle) und markiere die Tricks, die du eingesetzt hast.',note:'Meine Schlagzeile und meine Tricks',req:0},
+  {id:'cw3',typ:'Wahl',t:'Frage von der Fragenwand',d:'Beantworte eine Frage zu Fakes von der Fragenwand auf einer Infokarte.',note:'Frage und meine Antwort',req:0},
+  {id:'ck1',typ:'Knobel',t:'Ein echter Faktencheck',d:'Suche bei einem Faktencheck-Angebot eine Falschmeldung aus den letzten Wochen, die entlarvt wurde, z. B. bei Mimikama oder in SRF News.',links:[['Mimikama Faktencheck','https://www.mimikama.org']],note:'Behauptung – welcher Trick wurde angewendet – womit wurde sie widerlegt?',req:0},
+  {id:'ck2',typ:'Knobel',t:'Gesichter-Profi',d:'Spiele 20 Runden «Which Face Is Real?». Ziel: mindestens 16 richtig. Erstelle danach deine eigene Checkliste mit 6 Merkmalen, an denen du KI-Gesichter erkennst.',links:[['Which Face Is Real?','https://www.whichfaceisreal.com']],note:'Meine Punkte und meine Checkliste',req:0},
+  {id:'ck3',typ:'Knobel',t:'Freundlich widersprechen',d:'Eine Kollegin hat im Klassenchat eine Fake News geteilt. Schreibe ihr eine freundliche Antwort in höchstens 4 Sätzen, die sie nicht blossstellt und trotzdem überzeugt.',note:'Meine Antwort',req:0}],
+ abgabe:{t:'Mein Faktencheck',d:'Dokumentiere einen Beitrag aus dem Faktencheck-Trainer ausführlich. Schreibe dazu 3 Quizfragen für das Klassen-Kahoot.',photo:'Screenshot des Beitrags (freiwillig)',photoReq:0,f:[['beitrag','Um welchen Beitrag geht es? Beschreibe ihn kurz.'],['schritte','Was hast du bei den 5 Prüfschritten herausgefunden? Mindestens 3 Schritte.'],['urteil','Dein Urteil (echt / fake / unklar) und deine Begründung']],kahoot:1},
+ quiz:[
+  ['Was sind Fake News?',['Nachrichten, die mir nicht gefallen','Absichtlich erfundene Nachrichten, die echt aussehen','Alte Nachrichten','Werbung'],1,'Hinter Fake News steckt eine Absicht: Klicks, Geld, Meinung machen.'],
+  ['Ein Post macht dich sehr wütend. Was ist der erste Schritt?',['Sofort teilen','Gefühl stoppen und kritisch prüfen','Wütend kommentieren','Liken'],1,'Starke Gefühle sind ein Warnsignal.'],
+  ['Ein altes Foto wird als aktuelles Ereignis gezeigt. Was hilft?',['Bildrückwärtssuche','Likes zählen','Kommentare lesen','Die Schriftart prüfen'],0,'Die Rückwärtssuche zeigt, wo und wann das Bild zuerst auftauchte.'],
+  ['Ein Anruf: Die Stimme deines Bruders bittet dringend um Geld. Was tust du?',['Sofort Geld schicken','Auflegen und ihn selbst unter seiner bekannten Nummer zurückrufen','Nach dem Kontostand fragen','Den Anruf aufnehmen und teilen'],1,'Stimmen lassen sich mit KI klonen. Ein echter Notfall verträgt einen Rückruf.'],
+  ['Ein Deepfake-Video einer Mitschülerin taucht im Klassenchat auf. Was ist richtig?',['Weiterleiten, damit alle Bescheid wissen','Nicht weiterleiten, Screenshot als Beweis, Erwachsene informieren','Lustig kommentieren','Nichts tun'],1,'Jedes Weiterleiten verletzt die Betroffene erneut und kann strafbar sein.']],
+ cp:'Zeig der Lehrperson an einem Beitrag, wie du ihn mit den 5 Prüfschritten prüfst.',
+ merk:true,
+ info:{t:'Infoblatt C – Fake News & Deepfakes',li:['<b>Fake News</b> sind absichtlich erfundene Nachrichten, die wie echte aussehen. Ziele: Klicks und Geld, Meinungen beeinflussen, Follower gewinnen.','Sie verbreiten sich schnell, weil sie starke Gefühle auslösen. Oft geteilt heisst nicht wahr.','<b>Deepfakes</b> sind mit KI gefälschte Bilder, Videos oder Stimmen. Erkennungsmerkmale wie verzerrte Hände werden immer seltener. Wichtiger sind Quelle und Gegencheck.','<b>Stimmen-Klone:</b> Wenige Sekunden Sprachaufnahme reichen, um eine Stimme nachzumachen. Betrüger nutzen das für Schockanrufe. Schutz: auflegen, selbst zurückrufen, ein Familien-Codewort vereinbaren.','<b>KI-Labels:</b> In der EU müssen Deepfakes seit August 2026 gekennzeichnet werden; Plattformen zeigen solche Hinweise auch in der Schweiz. Nicht alles wird markiert – ein fehlendes Label beweist also nicht, dass etwas echt ist.','<b>Recht am eigenen Bild:</b> Wer Bilder von anderen ohne Einverständnis verändert und teilt, verletzt deren Persönlichkeitsrechte. Sexuelle Deepfakes sind strafbar, auch für Jugendliche.','<b>Hilfe holen:</b> Nicht weiterleiten, Screenshot als Beweis, auf der Plattform melden, mit einer erwachsenen Vertrauensperson reden. Beratung: Telefon 147 oder 147.ch (Pro Juventute).']}},
+{id:'challenge',short:'L5',name:'Challenge',lek:'Lektion 5 · Gruppen',t:'Faktencheck-Challenge',
+ mission:'Ihr seid eine Faktencheck-Redaktion: Prüft einen Beitrag und veröffentlicht euer Ergebnis.',
+ tasks:[
+  {id:'h1',typ:'Gruppe',t:'Rollen verteilen',d:'Dreiergruppen: Rechercheurin, Bildprüfer, Texterin.',note:'Meine Rolle und meine Gruppe',req:1},
+  {id:'h2',typ:'Gruppe',t:'Faktencheck-Karte',d:'Wählt einen Beitrag aus dem Pool der Lehrperson oder eine Behauptung, die ihr online gesehen habt (ohne Personen blosszustellen). Füllt die Karte unten aus und gestaltet sie auf A4.',req:1,card:true},
+  {id:'h3',typ:'Galerie',t:'Galerie oder Debatte',d:'Die Lehrperson sagt an, was ihr macht. Galerie: Hängt die Karten auf und klebt bei jeder anderen Karte einen grünen Punkt (überzeugend belegt) oder einen gelben Punkt (Frage dazu). Debatte: In Australien dürfen unter 16-Jährige seit Dezember 2025 keine Social-Media-Konten mehr haben. Soll die Schweiz das auch machen? Zwei Lager, jedes sammelt 2 Argumente.',note:'Unser Feedback – oder: meine Position, 2 Argumente und das stärkste Gegenargument',links:[['swissinfo: Was die Schweiz von Australien lernen kann','https://www.swissinfo.ch/ger/schweizer-ki/soziale-medien-f%C3%BCr-minderj%C3%A4hrige-verbieten-was-die-schweiz-von-australien-lernen-kann/91203530']],req:1},
+  {id:'h4',typ:'Repetition',t:'Klassen-Kahoot',d:'Die Lehrperson hat aus euren Quizfragen ein Kahoot gebaut. Spielt es zusammen!',note:'Bei welchen Fragen lagst du falsch? Schreib die richtige Antwort auf.',req:1}],
+ abgabe:{t:'Unsere Faktencheck-Karte',d:'Gib ein Foto eurer fertigen A4-Karte ab (jede Person aus der Gruppe).',photo:'Foto eurer Faktencheck-Karte',photoReq:1,f:[['lern','Was hast du bei dieser Challenge gelernt?']],kahoot:0},
+ info:null},
+{id:'pruefung',short:'L6',name:'Prüfung',lek:'Lektion 6',t:'Bereit für die Prüfung?',
+ mission:'Schätze dich bei jedem Lernziel ein. Wo es noch gelb oder rot ist, schau nochmals ins passende Modul.',
+ tasks:[],ziele:[
+  ['Ich kann erklären, wie Daten als Pakete über Router und IP-Adressen reisen, und erkenne, ob eine Verbindung verschlüsselt ist.','modul-a'],
+  ['Ich kann erklären, wie eine KI aus Beispielen lernt und warum sie Fehler macht.','modul-b'],
+  ['Ich kann erklären, wie ein Empfehlungsalgorithmus meinen Feed zusammenstellt und was eine Filterblase ist.','modul-b'],
+  ['Ich kann einen unbekannten Beitrag mit mindestens vier Prüfschritten beurteilen – auch eine KI-Antwort in der Suche.','modul-c'],
+  ['Ich kann begründen, warum Deepfakes anderer Personen verletzen und strafbar sein können, erkenne Betrug mit Stimmen-Klonen und weiss, wo ich Hilfe hole.','modul-c']],
+ info:{t:'Was dich erwartet',li:['40 Punkte, 40 Minuten, alleine.','Die meisten Aufgaben sind neue Situationen: zum Beispiel einen unbekannten Post prüfen oder erklären, warum eine KI Fehler macht.','Es hilft, die Infoblätter A–C und die Merkkarte nochmals durchzulesen und deine Selbstchecks zu wiederholen.']}}
+];
+const MERK=[['Gefühl stoppen','Macht mich der Beitrag wütend, ängstlich oder begeistert? Dann besonders kritisch sein.'],['Quelle prüfen','Wer hat es veröffentlicht? Echter Absender, Impressum, seriöses Medium?'],['Gegencheck','Berichten SRF, Keystone-SDA oder andere seriöse Medien auch darüber?'],['Bild und Ton prüfen','Bildrückwärtssuche. Achte auf ein Label «KI-generiert» – ein fehlendes Label beweist aber nichts. Fehler bei Händen oder Schrift werden seltener. Bei einem Anruf mit vertrauter Stimme: auflegen und selbst zurückrufen.'],['Datum und Zusammenhang','Ist die Meldung aktuell? Passt sie zu Ort und Zeit?']];
+const AMP={g:['Grün','var(--g)','läuft'],y:['Gelb','var(--y)','brauche bald Hilfe'],r:['Rot','var(--r)','stecke fest']};
+
+let store={profiles:{},current:null};
+try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(s&&s.profiles)store=s}}catch(e){}
+const qa={};
+let dl=null;
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+function nowLocal(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function hash(s){let x=5381;for(const ch of s)x=((x<<5)+x+ch.codePointAt(0))|0;return (x>>>0).toString(36).toUpperCase()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){if(!persist.w){persist.w=1;setTimeout(()=>toast('Der Browser-Speicher ist voll. Sichere deinen Stand als Datei.'),50)}}}
+function P(){return store.current?store.profiles[store.current]||null:null}
+function blank(name){return {name,ampel:'g',mods:{},card:{},ziele:{},updated:nowLocal()}}
+function MS(id){const p=P();const s=p.mods[id]||(p.mods[id]={});
+  s.done=s.done||{};s.notes=s.notes||{};s.quiz=s.quiz||{best:0,passed:false};s.cp=s.cp||{ok:false,by:''};s.journal=s.journal||'';s.kn=s.kn||{};
+  s.abg=s.abg||{f:{},photo:'',kq:[0,1,2].map(()=>({q:'',a:['','','',''],c:-1})),at:''};return s}
+function kqOk(k){return k.q.trim()&&k.a.filter(x=>x.trim()).length>=2&&k.c>=0&&k.a[k.c]&&k.a[k.c].trim()}
+function touch(){const p=P();if(p)p.updated=nowLocal();persist()}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)}
+function modBy(id){return MODS.find(m=>m.id===id)}
+function prog(m){
+  const p=P();if(!p)return 0;
+  if(m.ziele){const n=m.ziele.filter((z,i)=>p.ziele[i]).length;return n/m.ziele.length}
+  const s=p.mods[m.id]||{done:{},quiz:{},cp:{}};
+  const req=m.tasks.filter(t=>t.req);
+  let tot=req.length+(m.quiz?1:0)+(m.cp?1:0)+(m.abgabe?1:0);
+  let d=req.filter(t=>s.done&&s.done[t.id]).length+(m.quiz&&s.quiz&&s.quiz.passed?1:0)+(m.cp&&s.cp&&s.cp.ok?1:0)+(m.abgabe&&s.abg&&s.abg.at?1:0);
+  return tot?d/tot:0;
+}
+
+/* ---------- route map ---------- */
+const svg=$('#map');
+function drawMap(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const narrow=W<560,r=narrow?17:24,mx=narrow?28:56,y=H*.48;
+  const step=(W-2*mx)/(MODS.length-1);
+  const cur=location.hash.slice(1);
+  let out=`<line x1="${mx}" y1="${y}" x2="${W-mx}" y2="${y}" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>`;
+  MODS.forEach((m,i)=>{if(i<MODS.length-1&&prog(m)>=1){out+=`<line x1="${mx+i*step}" y1="${y}" x2="${mx+(i+1)*step}" y2="${y}" stroke="var(--pink)" stroke-width="10" stroke-linecap="round"/>`}});
+  out+=`<line class="flow" x1="${mx}" y1="${y}" x2="${W-mx}" y2="${y}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+  MODS.forEach((m,i)=>{
+    const x=mx+i*step,pr=prog(m),c=2*Math.PI*r,on=cur===m.id;
+    const ly=narrow?(i%2?y-r-14:y+r+24):y+r+28;
+    out+=`<a href="#${m.id}" aria-label="${esc(m.t)}, ${Math.round(pr*100)} Prozent erledigt">
+      <circle cx="${x}" cy="${y}" r="${r+6}" fill="${on?'var(--pink)':'var(--ice)'}" opacity="${on?.25:1}"/>
+      <circle cx="${x}" cy="${y}" r="${r}" fill="${pr>=1?'var(--pink)':'var(--card)'}" stroke="var(--ink)" stroke-width="4"/>
+      <circle cx="${x}" cy="${y}" r="${r-7}" fill="none" stroke="var(--pink)" stroke-width="5" stroke-dasharray="${(pr*2*Math.PI*(r-7)).toFixed(1)} 999" transform="rotate(-90 ${x} ${y})" opacity="${pr>0&&pr<1?1:0}"/>
+      <text x="${x}" y="${y+6}" text-anchor="middle" font-size="${narrow?14:17}" font-weight="700" fill="${pr>=1?'#fff':'var(--ink)'}" style="${pr>=1?'stroke:var(--pink)':''}">${m.short}</text>
+      <text x="${x}" y="${ly}" text-anchor="middle" font-size="${narrow?13:15}" font-weight="${on?700:500}" fill="var(--ink)">${esc(m.name)}</text></a>`;
+  });
+  svg.innerHTML=out;
+}
+const mapRO=new ResizeObserver(drawMap);mapRO.observe(svg);
+
+/* ---------- header tools ---------- */
+function renderTools(){
+  const p=P(),t=$('#tools');
+  if(!p){t.innerHTML='';return}
+  t.innerHTML=`<span class="who">${esc(p.name)} <button class="btn" data-act="switch" style="min-height:40px;padding:4px 10px">Wechseln</button></span>
+  <div class="amp" role="group" aria-label="Meine Ampel">${Object.entries(AMP).map(([k,a])=>`<button data-act="amp" data-v="${k}" aria-pressed="${p.ampel===k}" title="${a[2]}"><span class="dot" style="background:${a[1]}"></span>${a[0]}</button>`).join('')}</div>
+  <button class="btn pri" data-act="save">Stand sichern</button><button class="btn" data-act="load">Stand laden</button>`;
+}
+
+/* ---------- views ---------- */
+function vWelcome(){
+  const names=Object.keys(store.profiles);
+  return `<div class="welcome"><h2>Willkommen!</h2><p>Gib deinen Vornamen ein. Dein Fortschritt wird in diesem Browser gespeichert. Auf einem geteilten Gerät wählst du einfach deinen Namen.</p>
+  <form id="nameForm"><label class="l" for="nm">Vorname</label><input type="text" id="nm" maxlength="30" autocomplete="off" required>
+  <div class="row"><button class="btn pri" type="submit">Los geht's</button><button class="btn" type="button" data-act="load">Gesicherten Stand laden</button></div></form>
+  ${names.length?`<p class="muted" style="margin-top:18px">Schon dabei auf diesem Gerät:</p><div class="names">${names.map(n=>`<button class="btn" data-act="pick" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}</div>`;
+}
+function vHome(){
+  const p=P();
+  const next=MODS.find(m=>prog(m)<1);
+  return `<div class="hd"><h2>Hallo ${esc(p.name)}</h2><p class="muted">Zuletzt gespeichert: ${esc(p.updated||'–')}. Tipp auf eine Station oben oder unten.${next?` Als Nächstes: <a href="#${next.id}"><b>${esc(next.t)}</b></a>.`:' Alles erledigt – stark!'}</p></div>
+  <div class="grid">${MODS.map(m=>{const pr=prog(m);return `<a class="mc" href="#${m.id}"><span class="lek">${esc(m.lek)}</span><h3>${esc(m.t)}</h3><span>${esc(m.mission)}</span><div class="pb" aria-hidden="true"><i style="width:${Math.round(pr*100)}%"></i></div><span class="st">${pr>=1?'Fertig ✓':pr>0?Math.round(pr*100)+' % erledigt':'Noch nicht begonnen'}</span></a>`}).join('')}</div>`;
+}
+function taskHTML(m,t,s){
+  const done=!!s.done[t.id];
+  return `<div class="task${done?' done':''}"><div class="th"><input type="checkbox" class="chk" id="chk-${t.id}" data-act="done" data-m="${m.id}" data-t="${t.id}" ${done?'checked':''} aria-label="${esc(t.t)} erledigt">
+  <div style="flex:1"><span class="tag${t.typ==='Knobel'?' knob':t.req?'':' wahl'}">${t.typ==='Knobel'?'★ Knobel':esc(t.typ)+(t.req?'':' · freiwillig')}</span><div class="tt"><label for="chk-${t.id}">${esc(t.t)}</label></div><p>${esc(t.d)}</p>
+  ${t.links?`<div class="links">${t.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>`:''}
+  ${t.note?`<label class="l" for="n-${t.id}">${esc(t.note)}</label><textarea id="n-${t.id}" data-act="note" data-m="${m.id}" data-t="${t.id}">${esc(s.notes[t.id]||'')}</textarea>`:''}
+  ${t.check?`<div class="row"><label class="l" for="kc-${t.id}" style="margin:0">Deine Antwort (${esc(t.check.unit)})</label></div><div class="row" style="margin-top:4px"><input type="text" inputmode="decimal" id="kc-${t.id}" style="max-width:180px" value="${esc(s.notes[t.id+'_v']||'')}" data-act="kval" data-m="${m.id}" data-t="${t.id}"><button class="btn" data-act="kcheck" data-m="${m.id}" data-t="${t.id}">Prüfen</button><span id="kf-${t.id}" class="fb">${s.kn[t.id]?'✓ Richtig gelöst':''}</span></div>`:''}
+  ${t.reading&&m.reading?`<article class="reading">${m.reading}</article>`:''}
+  ${t.card?cardHTML():''}</div></div></div>`;
+}
+function cardHTML(){
+  const c=P().card||{};
+  const f=(k,l,ta)=>`<label class="l" for="fc-${k}">${l}</label>${ta?`<textarea id="fc-${k}" data-act="card" data-k="${k}">${esc(c[k]||'')}</textarea>`:`<input type="text" id="fc-${k}" data-act="card" data-k="${k}" value="${esc(c[k]||'')}">`}`;
+  return `${f('claim','Behauptung',1)}<label class="l" for="fc-verdict">Urteil</label><select id="fc-verdict" data-act="card" data-k="verdict"><option value="">– wählen –</option>${['stimmt','stimmt nicht','unklar'].map(v=>`<option ${c.verdict===v?'selected':''}>${v}</option>`).join('')}</select>
+  ${f('e1','Beleg 1')}${f('e2','Beleg 2')}${f('e3','Beleg 3')}${f('tip','Unser Tipp für andere')}
+  <div class="fc" id="fcPrev">${cardPrev(c)}</div>`;
+}
+function cardPrev(c){
+  const col={'stimmt':'var(--g)','stimmt nicht':'var(--r)','unklar':'var(--y)'}[c.verdict]||'var(--mut)';
+  return `<p class="muted" style="margin:0">Faktencheck</p><h3 style="font-size:22px;margin:4px 0 10px">${esc(c.claim||'Behauptung …')}</h3><span class="verd" style="background:${col}">${esc(c.verdict||'Urteil offen')}</span><ul>${['e1','e2','e3'].map(k=>`<li>${esc(c[k]||'Beleg …')}</li>`).join('')}</ul><p style="margin:0"><b>Tipp:</b> ${esc(c.tip||'…')}</p>`;
+}
+function quizHTML(m,s){
+  const q=qa[m.id]||(qa[m.id]={a:{},checked:false});
+  let sc=0;
+  const items=m.quiz.map((it,i)=>{const sel=q.a[i];if(q.checked&&sel===it[2])sc++;
+    return `<div class="q"><fieldset><legend>${i+1}. ${esc(it[0])}</legend>${it[1].map((o,j)=>{let cls='';if(q.checked){if(j===it[2])cls=' ok';else if(sel===j)cls=' no'}
+      return `<label class="opt${cls}"><input type="radio" name="q-${m.id}-${i}" data-act="ans" data-m="${m.id}" data-i="${i}" data-j="${j}" ${sel===j?'checked':''} ${q.checked?'disabled':''}>${esc(o)}</label>`}).join('')}
+    ${q.checked?`<p class="fb">${sel===it[2]?'Richtig. ':'Nicht ganz. '}${esc(it[3])}</p>`:''}</fieldset></div>`}).join('');
+  const passed=sc>=4;
+  const qt=m.quizTitle||'Selbstcheck';
+  return `<div class="sec"><h3>${qt}</h3><p class="muted">5 Fragen. Ab 4 richtigen Antworten ist der ${qt} geschafft. ${s.quiz.passed?'<b>Bereits geschafft</b> (beste Punktzahl: '+s.quiz.best+'/5).':''}</p>${items}
+  ${q.checked?`<p class="score">${sc} von 5 richtig ${passed?'– geschafft!':'– '+(m.quizHint||'lies das Infoblatt nochmals und versuch es erneut.')}</p><button class="btn" data-act="retry" data-m="${m.id}">Nochmals versuchen</button>`:`<button class="btn pri" data-act="check" data-m="${m.id}">Auswerten</button>`}</div>`;
+}
+function abgHTML(m,s){
+  const a=m.abgabe,g=s.abg;
+  const fld=a.f.map(([k,l])=>`<label class="l" for="ab-${m.id}-${k}">${esc(l)}</label><textarea id="ab-${m.id}-${k}" data-act="abg" data-m="${m.id}" data-k="${k}">${esc(g.f[k]||'')}</textarea>`).join('');
+  const ph=`<label class="l" for="ph-${m.id}">${esc(a.photo)}${a.photoReq?'':''}</label><input type="file" id="ph-${m.id}" accept="image/*" data-act="photo" data-m="${m.id}" style="min-height:44px">
+    ${g.photo?`<div class="phw"><img src="${g.photo.startsWith('data:image/')?g.photo:''}" alt="Abgegebenes Foto"><button class="btn" data-act="delphoto" data-m="${m.id}">Foto entfernen</button></div>`:''}`;
+  const kq=a.kahoot?`<h4 class="kh">3 Quizfragen für das Klassen-Kahoot</h4><p class="muted" style="margin:0">Frage höchstens 95 Zeichen, Antworten höchstens 60 Zeichen. Mindestens 2 Antworten, und markiere die richtige. Gute Fragen prüfen Verständnis, nicht nur Wörter.</p>${g.kq.map((k,i)=>`<div class="kq"><label class="l" for="kq-${m.id}-${i}" style="margin-top:0">Frage ${i+1}</label><input type="text" maxlength="95" id="kq-${m.id}-${i}" data-act="kq" data-m="${m.id}" data-i="${i}" data-p="q" value="${esc(k.q)}">
+      <div class="kqa">${k.a.map((x,j)=>`<label class="opt" style="padding:0"><input type="radio" name="kqc-${m.id}-${i}" data-act="kqc" data-m="${m.id}" data-i="${i}" data-j="${j}" ${k.c===j?'checked':''} aria-label="Antwort ${j+1} ist richtig"><input type="text" maxlength="60" placeholder="Antwort ${j+1}${j<2?'':' (freiwillig)'}" data-act="kq" data-m="${m.id}" data-i="${i}" data-p="a${j}" value="${esc(x)}" aria-label="Frage ${i+1}, Antwort ${j+1}"></label>`).join('')}</div></div>`).join('')}`:'';
+  return `<div class="sec"><h3>Abgabe: ${esc(a.t)}</h3><div class="task abg${g.at?' done':''}"><p>${esc(a.d)}</p>${ph}${fld}${kq}
+    <div class="row"><button class="btn pri" data-act="submit" data-m="${m.id}">${g.at?'Erneut abgeben':'Abgeben'}</button><span id="abm-${m.id}" class="fb">${g.at?'Abgegeben am '+esc(g.at)+'. Denk daran: Stand sichern und Datei abgeben.':''}</span></div></div></div>`;
+}
+function vModule(m){
+  const p=P(),s=MS(m.id),pr=prog(m);
+  const pre=m.tasks.filter(t=>t.pre),req=m.tasks.filter(t=>t.req&&!t.pre),opt=m.tasks.filter(t=>!t.req&&t.typ!=='Knobel'),knob=m.tasks.filter(t=>t.typ==='Knobel');
+  const i=MODS.indexOf(m),prev=MODS[i-1],nx=MODS[i+1];
+  let h=`<a class="back" href="#">← Übersicht</a><div class="hd"><span class="lek">${esc(m.lek)}</span><h2>${esc(m.t)}</h2><div class="mission">Mission: ${esc(m.mission)}</div>
+  <div class="pb" style="margin-top:14px" aria-hidden="true"><i style="width:${Math.round(pr*100)}%"></i></div><p class="st">${Math.round(pr*100)} % erledigt</p></div>`;
+  if(pre.length)h+=`<div class="sec"><h3>Einstieg: schauen und lesen</h3>${pre.map(t=>taskHTML(m,t,s)).join('')}</div>${m.quiz?quizHTML(m,s):''}`;
+  if(m.info)h+=`<details class="info"${pre.length?' style="margin-top:28px"':''}><summary>${esc(m.info.t)}</summary><ul>${m.info.li.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+  if(m.merk)h+=`<details class="info" style="margin-top:12px" open><summary>Merkkarte: 5 Prüfschritte</summary><ol>${MERK.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ol></details>`;
+  if(m.ziele){
+    h+=`<div class="sec"><h3>Meine Einschätzung</h3>${m.ziele.map((z,k)=>`<div class="zl"><div>${esc(z[0])} <a class="muted" href="#${z[1]}">zum Modul</a></div><div class="amp" role="group" aria-label="Einschätzung Lernziel ${k+1}">${Object.entries(AMP).map(([a,v])=>`<button data-act="ziel" data-k="${k}" data-v="${a}" aria-pressed="${p.ziele[k]===a}" title="${v[0]}"><span class="dot" style="background:${v[1]}"></span><span class="sr">${v[0]}</span></button>`).join('')}</div></div>`).join('')}</div>`;
+  }
+  if(req.length)h+=`<div class="sec"><h3>${m.id==='start'||m.id==='challenge'?'Aufgaben':'Pflichtaufgaben'}</h3>${req.map(t=>taskHTML(m,t,s)).join('')}</div>`;
+  if(m.quiz&&!pre.length)h+=quizHTML(m,s);
+  if(m.abgabe)h+=abgHTML(m,s);
+  if(m.cp)h+=`<div class="sec"><h3>Checkpoint mit der Lehrperson</h3><div class="task${s.cp.ok?' done':''}"><p>${esc(m.cp)}</p><div class="cp"><label class="opt" style="padding-left:0"><input type="checkbox" class="chk" data-act="cp" data-m="${m.id}" ${s.cp.ok?'checked':''}>Checkpoint-Gespräch geführt</label><div><label class="l" for="cp-${m.id}" style="margin-top:0">Kürzel Lehrperson</label><input type="text" id="cp-${m.id}" maxlength="6" data-act="cpby" data-m="${m.id}" value="${esc(s.cp.by)}"></div></div></div></div>`;
+  if(opt.length||knob.length)h+=`<div class="sec"><h3>Schon fertig? Weiter geht's</h3><p class="muted">Wenn Pflicht, Selbstcheck und Abgabe erledigt sind, arbeitest du hier weiter bis zum Ende der Lektion. Wahlaufgaben vertiefen das Thema, <b>★ Knobelaufgaben</b> sind kniffliger.</p>${opt.map(t=>taskHTML(m,t,s)).join('')}${knob.map(t=>taskHTML(m,t,s)).join('')}</div>`;
+  if(!m.ziele)h+=`<div class="sec"><h3>Lernjournal</h3><label class="l" for="j-${m.id}" style="margin-top:0">Heute habe ich verstanden, dass … / Noch unklar ist …</label><textarea id="j-${m.id}" data-act="journal" data-m="${m.id}">${esc(s.journal)}</textarea></div>`;
+  if(m.quiz&&m.cp&&pr>=1){
+    const nd=req.length+opt.concat(knob).filter(t=>s.done[t.id]).length;
+    h+=`<div class="sec"><div class="done-card"><h3>Modul geschafft!</h3><dl><dt>Name</dt><dd>${esc(p.name)}</dd><dt>Modul</dt><dd>${esc(m.t)}</dd><dt>Aufgaben</dt><dd>${nd} erledigt (davon ${nd-req.length} freiwillig)</dd><dt>Selbstcheck</dt><dd>${s.quiz.best} / 5</dd><dt>Abgabe</dt><dd>${esc(s.abg.at||'–')}</dd><dt>Checkpoint</dt><dd>${esc(s.cp.by||'✓')}</dd><dt>Journal</dt><dd>${esc(s.journal||'–')}</dd><dt>Code</dt><dd class="code">${hash(SALT+p.name+m.id+s.quiz.best+s.cp.by).slice(0,6)}</dd></dl></div><p class="muted">Zeig diese Karte der Lehrperson oder mach einen Screenshot für dein Portfolio.</p></div>`;
+  }
+  h+=`<div class="nav2">${prev?`<a class="btn" href="#${prev.id}" style="display:inline-flex;align-items:center;text-decoration:none">← ${esc(prev.name)}</a>`:'<span></span>'}${nx?`<a class="btn pri" href="#${nx.id}" style="display:inline-flex;align-items:center;text-decoration:none">${esc(nx.name)} →</a>`:''}</div>`;
+  return h;
+}
+function render(){
+  const app=$('#app'),p=P(),r=location.hash.slice(1);
+  renderTools();
+  if(!p)app.innerHTML=vWelcome();
+  else if(ROUTES.includes(r))app.innerHTML=vModule(modBy(r));
+  else app.innerHTML=vHome();
+  drawMap();
+}
+
+/* ---------- save / load ---------- */
+function payload(){const p=P();const state=JSON.parse(JSON.stringify(p));return {app:'lernpfad-ikf',v:1,name:p.name,saved:nowLocal(),state,sum:hash(SALT+JSON.stringify(state))}}
+function fileName(){const d=new Date();return `lernpfad_${P().name.replace(/[^\wäöüÄÖÜ-]+/g,'_')}_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on');const f=$('#mbox').querySelector('button,textarea,input');if(f)f.focus()}
+function closeModal(){$('#modal').classList.remove('on')}
+function showText(txt,fn){modal(`<h3>Stand als Text</h3><p>Das Herunterladen ist hier nicht möglich. Kopiere den Text und speichere ihn als Datei <b>${esc(fn)}</b> in deinem Schulordner, oder füge ihn später bei «Stand laden» ein.</p><textarea id="expTxt" readonly style="min-height:160px">${esc(txt)}</textarea><div class="row"><button class="btn pri" data-act="copy">Kopieren</button><button class="btn" data-act="close">Schliessen</button></div>`)}
+async function saveFile(){
+  const p=P();if(!p)return;touch();
+  const txt=JSON.stringify(payload(),null,1),fn=fileName();
+  if(dl){try{await dl.save({filename:fn,data:txt});toast('Gesichert: '+fn);return}catch(e){showText(txt,fn);return}}
+  if(window.claude){showText(txt,fn);return}
+  try{const b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Gesichert: '+fn)}catch(e){showText(txt,fn)}
+}
+function openLoad(){modal(`<h3>Stand laden</h3><p>Wähle deine gesicherte Datei (lernpfad_….json) oder füge den kopierten Text ein.</p><label class="l" for="impFile">Datei</label><input type="file" id="impFile" accept=".json,application/json" style="min-height:44px"><label class="l" for="impTxt">oder Text einfügen</label><textarea id="impTxt"></textarea><p id="impMsg" class="muted"></p><div class="row"><button class="btn pri" data-act="doimp">Laden</button><button class="btn" data-act="close">Abbrechen</button></div>`)}
+function importText(txt){
+  let o;try{o=JSON.parse(txt)}catch(e){$('#impMsg').textContent='Das ist keine gültige Lernpfad-Datei.';return}
+  if(!o||o.app!=='lernpfad-ikf'||!o.state||!o.state.name){$('#impMsg').textContent='Diese Datei gehört nicht zu diesem Lernpfad.';return}
+  const ok=o.sum===hash(SALT+JSON.stringify(o.state));
+  const st=o.state;st.mods=st.mods||{};st.card=st.card||{};st.ziele=st.ziele||{};
+  if(!ok)st.changed=true;
+  store.profiles[st.name]=st;store.current=st.name;persist();closeModal();
+  toast(ok?`Stand von ${st.name} geladen (${o.saved})`:`Geladen – Achtung: Die Datei wurde verändert.`);
+  render();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,p=P();
+  if(a==='amp'){p.ampel=b.dataset.v;touch();renderTools();toast('Ampel: '+AMP[p.ampel][0])}
+  else if(a==='switch'){store.current=null;persist();location.hash='';render()}
+  else if(a==='pick'){store.current=b.dataset.v;persist();render()}
+  else if(a==='save')saveFile();
+  else if(a==='load')openLoad();
+  else if(a==='close')closeModal();
+  else if(a==='copy'){const t=$('#expTxt');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>toast('Kopiert'),()=>toast('Text markiert – mit Strg+C kopieren'));else toast('Text markiert – mit Strg+C kopieren')}
+  else if(a==='doimp'){const f=$('#impFile').files[0];if(f){const rd=new FileReader();rd.onload=()=>importText(String(rd.result));rd.readAsText(f)}else if($('#impTxt').value.trim())importText($('#impTxt').value);else $('#impMsg').textContent='Bitte zuerst eine Datei wählen oder Text einfügen.'}
+  else if(a==='check'){const m=modBy(b.dataset.m),q=qa[m.id];if(Object.keys(q.a).length<m.quiz.length){toast('Bitte zuerst alle 5 Fragen beantworten');return}
+    q.checked=true;const sc=m.quiz.filter((it,i)=>q.a[i]===it[2]).length;const s=MS(m.id);s.quiz.best=Math.max(s.quiz.best||0,sc);if(sc>=4)s.quiz.passed=true;touch();render()}
+  else if(a==='retry'){qa[b.dataset.m]={a:{},checked:false};render()}
+  else if(a==='ziel'){p.ziele[b.dataset.k]=b.dataset.v;touch();render()}
+  else if(a==='kcheck'){const m=modBy(b.dataset.m),t=m.tasks.find(x=>x.id===b.dataset.t),s=MS(m.id);
+    const v=parseFloat(String(s.notes[t.id+'_v']||'').replace(/['’\s]/g,'').replace(',','.'));const out=document.getElementById('kf-'+t.id);
+    if(isNaN(v)){out.textContent='Gib eine Zahl ein.';return}
+    const ok=Math.abs(v-t.check.ans)<=Math.abs(t.check.ans)*t.check.tol;
+    if(ok){s.kn[t.id]=true;s.done[t.id]=true;touch();render();toast('Richtig gelöst!')}else out.textContent='Noch nicht. Prüf deinen Rechenweg und die Einheiten.'}
+  else if(a==='delphoto'){MS(b.dataset.m).abg.photo='';touch();render()}
+  else if(a==='submit'){const m=modBy(b.dataset.m),s=MS(m.id),g=s.abg,miss=[];
+    if(m.abgabe.photoReq&&!g.photo)miss.push('das Foto');
+    m.abgabe.f.forEach(([k,l])=>{if(!(g.f[k]||'').trim())miss.push('«'+l.split(/[?.]/)[0]+'»')});
+    if(m.abgabe.kahoot&&!g.kq.every(kqOk))miss.push('alle 3 Quizfragen (mit mindestens 2 Antworten und der richtigen markiert)');
+    const out=document.getElementById('abm-'+m.id);
+    if(miss.length){out.textContent='Es fehlt noch: '+miss.join(', ')+'.';return}
+    g.at=nowLocal();touch();render();toast('Abgegeben! Jetzt «Stand sichern» nicht vergessen.')}
+});
+document.addEventListener('change',e=>{
+  const el=e.target,a=el.dataset.act;if(!a)return;
+  if(a==='done'){MS(el.dataset.m).done[el.dataset.t]=el.checked;touch();render();const n=document.getElementById('chk-'+el.dataset.t);if(n)n.focus({preventScroll:true})}
+  else if(a==='cp'){MS(el.dataset.m).cp.ok=el.checked;touch();render()}
+  else if(a==='ans'){qa[el.dataset.m].a[+el.dataset.i]=+el.dataset.j}
+  else if(a==='card'){P().card[el.dataset.k]=el.value;touch();$('#fcPrev').innerHTML=cardPrev(P().card)}
+  else if(a==='kqc'){MS(el.dataset.m).abg.kq[+el.dataset.i].c=+el.dataset.j;touch()}
+  else if(a==='photo'){const f=el.files&&el.files[0];if(!f)return;const mid=el.dataset.m;
+    const img=new Image(),url=URL.createObjectURL(f);
+    img.onload=()=>{const k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      MS(mid).abg.photo=c.toDataURL('image/jpeg',.72);touch();render();toast('Foto hinzugefügt')};
+    img.onerror=()=>{URL.revokeObjectURL(url);toast('Dieses Bild konnte nicht gelesen werden. Versuch ein JPG oder PNG.')};
+    img.src=url}
+});
+document.addEventListener('input',e=>{
+  const el=e.target,a=el.dataset.act;if(!a)return;const p=P();if(!p)return;
+  if(a==='note')MS(el.dataset.m).notes[el.dataset.t]=el.value;
+  else if(a==='journal')MS(el.dataset.m).journal=el.value;
+  else if(a==='cpby')MS(el.dataset.m).cp.by=el.value;
+  else if(a==='kval')MS(el.dataset.m).notes[el.dataset.t+'_v']=el.value;
+  else if(a==='abg')MS(el.dataset.m).abg.f[el.dataset.k]=el.value;
+  else if(a==='kq'){const k=MS(el.dataset.m).abg.kq[+el.dataset.i],pp=el.dataset.p;if(pp==='q')k.q=el.value;else k.a[+pp.slice(1)]=el.value}
+  else if(a==='card'){p.card[el.dataset.k]=el.value;$('#fcPrev').innerHTML=cardPrev(p.card)}
+  else return;
+  touch();
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='nameForm')return;e.preventDefault();
+  const n=$('#nm').value.trim().replace(/\s+/g,' ');if(!n)return;
+  if(!store.profiles[n])store.profiles[n]=blank(n);
+  store.current=n;persist();location.hash='start';render();
+});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}
+render();
+}
+</script>
+</body>
+</html>
